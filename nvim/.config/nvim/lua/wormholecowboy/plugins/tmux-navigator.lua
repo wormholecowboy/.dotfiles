@@ -10,13 +10,18 @@ local function navigate(wincmd_key, direction, tmux_command)
   if vim.api.nvim_get_current_win() ~= previous_window then
     return
   end
+  -- Reason: `rex` targets the session that holds $REX_BLOCK; `-s` takes only a session ID.
   if vim.env.REX_BLOCK and vim.env.REX_BLOCK ~= "" then
-    vim.fn.system({ "rex", "focus", "-s", vim.env.REX_BLOCK, direction })
+    vim.fn.system({ "rex", "focus", direction })
   end
 end
 
 return {
   "christoomey/vim-tmux-navigator",
+  -- Reason: without this, the plugin's own maps replace the ones below when it loads.
+  init = function()
+    vim.g.tmux_navigator_no_mappings = 1
+  end,
   cmd = {
     "TmuxNavigateLeft",
     "TmuxNavigateDown",
