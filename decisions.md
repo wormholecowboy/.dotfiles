@@ -1,5 +1,15 @@
 # Decisions
 
+## 2026-11-30: global CLAUDE.md — required multi-pass code review
+
+**Problem:** Generated code got one review or none. The native `/code-review` skill runs its reviewers in parallel, so no reviewer sees the findings of another.
+
+**Changes made:**
+- `claude/.claude/CLAUDE.md` §11 (new): 2–5 sequential review passes, each in a fresh subagent that gets all earlier findings. A separate `security-review` pass runs for code that touches security. Findings get a severity. Fixes happen in the main thread after all passes; low-risk fixes are automatic, judgment calls go to the user. Fixes get at least one more pass. A `critical`/`high` finding in pass 3–5 stops the process.
+- §4: new `*cr` shorthand. §10: the code-review pointer now goes to §11.
+
+**Trade-off:** more passes cost more tokens and time on small changes.
+
 ## 2026-11-23: pre-commit hook scans for secrets and PII
 
 **Problem:** Nothing stopped a commit that added an API key, a private key, a `.env` file, or personal data. No scanner (gitleaks, trufflehog) is installed.

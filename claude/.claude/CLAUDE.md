@@ -40,6 +40,7 @@ Infer meaning from shorthand. Ask if unsure.
 `*sub <task>`=delegate the task to the best-fit subagent (see Subagents section). Give the subagent the full context it needs, and tell it to return everything the main thread must keep.
 `*one`=give me questions or problems one at a time
 `*cap`=commit and push
+`*cr`=run the code review process on the current changes (see §11)
 
 ## 5. Server/Process Startup
 
@@ -162,9 +163,45 @@ Delegate to a subagent when the work would flood my context with material I don'
 
 **Parallelize:** independent tasks go out in ONE message (multiple tool calls) so they run concurrently. Don't serialize what doesn't depend.
 
-**Pick the right agent:** `Explore` for read-only search, `Plan` for strategy, `debugger`/`security-reviewer` for their domains. For a code review, run the native `/code-review` skill directly, not through a subagent: it starts its own reviewers. Only fall back to `general-purpose` when nothing fits.
+**Pick the right agent:** `Explore` for read-only search, `Plan` for strategy, `debugger`/`security-reviewer` for their domains. For a code review, follow §11. Only fall back to `general-purpose` when nothing fits.
 
 **Return contract:** Tell the subagent exactly what to return, in what format, with `file:line` citations — its final message is the only thing that reaches my context, so vague prompts mean a re-run.
+
+## 11. Code Review
+
+Review all code you generate before you report the task done. `*cr` starts this process on demand.
+
+**Pass count:** run 2–5 review passes. Pick the count from the complexity and the security risk:
+- 2: a small, low-risk change (one function, a config tweak).
+- 3: a normal feature or a change across several files.
+- 4–5: complex logic, shared code, data migrations, or code near a security boundary.
+
+**Security pass:** code that touches security (auth, secrets, permissions, input parsing, network calls, user data) gets one more pass. That pass runs the `security-review` skill and does not count toward the 2–5.
+
+**Each pass:**
+1. Start a fresh subagent for each pass. Never reuse a reviewer.
+2. Run the passes one after another. This rule overrides **Parallelize** in §10.
+3. Give each pass all findings from the earlier passes. Tell it not to report them again.
+4. Tell the reviewer to rate each finding `critical`, `high`, `medium`, `low` or `nit`, with `file:line`.
+
+**Severity:**
+- `critical`: a security hole, data loss, or a crash in a main path.
+- `high`: wrong behavior that a user will see in normal use.
+- `medium`: wrong behavior in an edge case, or a design problem that will cause bugs.
+- `low`: a small risk, a missing test, or unclear code.
+- `nit`: style or naming.
+
+**Fixes:** start the fixes only after all passes finish. Make the fixes in the main thread, not in a subagent.
+- Fix these without a question: obvious bugs, `low` and `nit` findings, and other low-risk problems.
+- Do not fix these alone; surface them to me: security concerns, judgment calls, and major architecture or code-design issues.
+
+**Fix review:** after the fixes, run at least one more fresh-subagent pass on the fix diff. Give it all earlier findings. If it finds new issues, apply the same fix rules and review again.
+
+**No pauses:** once the process starts, continue through all passes and fixes. Collect the surfaced items into one report at the end. The stop rule below is the only exception.
+
+**Stop rule:** if pass 3, 4 or 5 still finds a `critical` or `high` issue, stop. This shows a deeper problem with the architecture or the pattern. Do not fix forward. Tell me the pattern you see and propose a different approach.
+
+**Report:** at the end, list the passes you ran, the findings by severity, the fixes you made, and the items that need my decision.
 
 <!-- postman-cli:installation:start -->
 Postman CLI is installed on this device, and can be used for API Engineering work.
