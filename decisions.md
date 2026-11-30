@@ -1,5 +1,14 @@
 # Decisions
 
+## 2026-11-30: Claude settings — deny reads of the MySQL login file
+
+**Problem:** `~/.mylogin.cnf` holds the MySQL passwords. The file is only obfuscated, so `my_print_defaults -s` or a short script can decode it. Only a CLAUDE.md rule stopped Claude from reading it, and `Bash(cat:*)` was allowed.
+
+**Changes made:**
+- `claude/.claude/settings.json` `permissions.deny`: `Read(~/.mylogin.cnf)`, `Bash(*mylogin*)`, `Bash(my_print_defaults*)`. Deny rules win over allow rules. The `mysql` client still reads the file itself, because its command line does not name the file.
+
+**Trade-off:** a Bash pattern matches only the command text. A command that builds the path in a different way (a variable, `$HOME/.my*`) can still get past it. The CLAUDE.md rule stays as the second guard.
+
 ## 2026-11-30: global CLAUDE.md — required multi-pass code review
 
 **Problem:** Generated code got one review or none. The native `/code-review` skill runs its reviewers in parallel, so no reviewer sees the findings of another.
