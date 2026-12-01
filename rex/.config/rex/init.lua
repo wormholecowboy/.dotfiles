@@ -50,7 +50,7 @@ rex.action{
   run = function(ctx, args)
     rex.call("session.new_layer", {
       session_id = ctx.session_id,
-      bounds = { 0.05, 0.05, 0.9, 0.9 },
+      bounds = { 0, 0, 1, 1 },
       layout = {
         block = {
           flavor = "com.superlogical.terminal.shell",
