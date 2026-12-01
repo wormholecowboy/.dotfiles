@@ -169,7 +169,7 @@ Delegate to a subagent when the work would flood my context with material I don'
 
 ## 11. Code Review
 
-Review all code you generate before you report the task done. `*cr` starts this process on demand.
+Review all code you generate before you report the task done. `*cr` starts this process on demand. Always output how many cr passes you plan on doing, so I can adjust in real time. 
 
 **Pass count:** run 2–5 review passes. Pick the count from the complexity and the security risk:
 - 2: a small, low-risk change (one function, a config tweak).
