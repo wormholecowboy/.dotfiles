@@ -153,7 +153,7 @@ A SessionStart hook prints `Machine hostname: <name>`. Find the name in this tab
 | Hostname | Machine |
 |---|---|
 | `bmm.local` | Mac mini |
-| `lvus-…` (TODO: confirm) | Work computer |
+| `LVJJUS-…` | Work computer |
 | `m2-laptop` | Laptop |
 | `vultr` | Cloud machine |
 
