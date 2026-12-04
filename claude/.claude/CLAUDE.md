@@ -33,7 +33,7 @@ Infer meaning from shorthand. Ask if unsure.
 `mem`=memory
 `convo`=conversation
 `*sa`=give a short answer
-`*um`=update memory (ernie skill where ernie is on, else mem skill)
+`*um`=update memory (ernie skill where ernie is on, else mem skill). Collect and save all learnings and open questions/issues from current session. Often, user will want to clear context and reload mem after `*um`, so make last message 'OK to clear this conversation. This conversations items have been saved.'
 `*mr <topic>`=read memory by topic (ernie skill where ernie is on, else mem skill)
 `*op`=update/create repo operating instructions in long.md (ernie skill where ernie is on, else mem skill)
 `*bu`=give me an answer in bullet points only
