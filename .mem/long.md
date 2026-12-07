@@ -17,7 +17,7 @@
 - [claude-hooks] dotfiles hooks calling tools built in ~/things/myc must guard on the binary (`[ -x … ] && … || true`); ~/things/myc isn't synced by dotfiles, missing binary = hook error every tool call
 - [herdr] herdr ctrl+hjkl plugin link points at lazy clone `~/.local/share/nvim/lazy/vim-herdr-navigation`; nvim no longer uses it → `:Lazy clean`/`:Lazy sync` deletes it and breaks herdr nav. Fine once herdr removed.
 ## arch
-- [ernie] source + spec + memory in ~/things/myc/ernie (its own .mem/); dotfiles holds only Claude-side pieces (hooks in claude/.claude/settings.json, ernie skill, CLAUDE.md §4/§7 routing, install.txt entry)
+- [ernie] shut down 2026-12-07: dotfiles holds no ernie pieces now (hooks, permission rules, ernie skill and CLAUDE.md §4/§7 routing are removed). Source + spec + memory stay in ~/things/myc/ernie.
 - [claude] ~/.claude/{CLAUDE.md,agents,skills,commands,settings.json} are symlinks into ~/.dotfiles/claude/.claude/, so an edit there affects every project.
 - [mem] The mem skill runs *um, *mr and *op in the main thread; there is no memory subagent (c974ee3).
 ## reference

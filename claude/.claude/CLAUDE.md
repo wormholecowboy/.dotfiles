@@ -33,9 +33,9 @@ Infer meaning from shorthand. Ask if unsure.
 `mem`=memory
 `convo`=conversation
 `*sa`=give a short answer
-`*um`=update memory (ernie skill where ernie is on, else mem skill). Collect and save all learnings and open questions/issues from current session. Often, user will want to clear context and reload mem after `*um`, so make last message 'OK to clear this conversation. This conversations items have been saved.'
-`*mr <topic>`=read memory by topic (ernie skill where ernie is on, else mem skill)
-`*op`=update/create repo operating instructions in long.md (ernie skill where ernie is on, else mem skill)
+`*um`=update memory (mem skill). Collect and save all learnings and open questions/issues from current session. Often, user will want to clear context and reload mem after `*um`, so make last message 'OK to clear this conversation. This conversations items have been saved.'
+`*mr <topic>`=read memory by topic (mem skill)
+`*op`=update/create repo operating instructions in long.md (mem skill)
 `*bu`=give me an answer in bullet points only
 `*sub <task>`=delegate the task to the best-fit subagent (see Subagents section). Give the subagent the full context it needs, and tell it to return everything the main thread must keep.
 `*one`=give me questions or problems one at a time
@@ -94,11 +94,7 @@ $M --defaults-group-suffix=_stagePublic -e "SELECT 1;"   # deprecated: stage, ad
 
 ## 7. Memory
 
-**Where ernie is on** (an `ernie ·` session header, or `ernie where` prints `state on`): memory lives at `.ernie/mem/<branch>/`, ernie writes it, and the SessionStart dump replaces `/mem`. See the `ernie` skill for the triggers.
-
-**Elsewhere:** persistent context lives in `.mem/` at git root; in a non-git folder they live in `./.mem/`, except in a memory-only folder made by `mkmem <dir>`, where the files sit directly in the folder (keyed on `./long.md`). See `mem` skill for spec and triggers (`*um`, `*mr`, `/mem`).
-
-**Old `.mem/` folders** move by hand when I next work there: I run `ernie init`, then `ernie mem import` and its `queue.md` table.
+Persistent context lives in `.mem/` at git root; in a non-git folder they live in `./.mem/`, except in a memory-only folder made by `mkmem <dir>`, where the files sit directly in the folder (keyed on `./long.md`). See `mem` skill for spec and triggers (`*um`, `*mr`, `/mem`).
 
 ## 8. Communication Style
 

@@ -1,5 +1,16 @@
 # Decisions
 
+## 2026-12-07: ernie — removed from the Claude config
+
+**Problem:** ernie did not work for me, so I shut it down. Its hooks ran in every Claude session, and its rules routed memory to `.ernie/mem/`.
+
+**Changes made:**
+- `claude/.claude/settings.json`: removed the ernie hook entry from `SessionStart`, and the 6 events that held only the ernie hook (`PostToolUse`, `PostToolUseFailure`, `UserPromptSubmit`, `Stop`, `Notification`, `SessionEnd`). Removed the ernie permission rules (1 allow, 4 deny, 1 ask).
+- `claude/.claude/skills/ernie/`: deleted (`SKILL.md`, `rules.json`).
+- `claude/.claude/CLAUDE.md` §4 and §7: `*um`, `*mr` and `*op` go to the mem skill only. Memory lives in `.mem/` again.
+
+**Trade-off:** a repo where ernie was on keeps its memory in `.ernie/mem/<branch>/items.jsonl`, and the mem skill does not read that folder. The `qfb` skill keeps its `old` mode for old ernie questions.
+
 ## 2026-11-30: Claude settings — deny reads of the MySQL login file
 
 **Problem:** `~/.mylogin.cnf` holds the MySQL passwords. The file is only obfuscated, so `my_print_defaults -s` or a short script can decode it. Only a CLAUDE.md rule stopped Claude from reading it, and `Bash(cat:*)` was allowed.
