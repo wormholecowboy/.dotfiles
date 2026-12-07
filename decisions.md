@@ -9,9 +9,10 @@
 - `claude/.claude/skills/ernie/`: deleted (`SKILL.md`, `rules.json`).
 - `claude/.claude/CLAUDE.md` §4 and §7: `*um`, `*mr` and `*op` go to the mem skill only. Memory lives in `.mem/` again.
 - `claude/.claude/skills/qfb/`: deleted (`SKILL.md`, `old_questions.py`), with its `/qfb` reminder in `claude/.claude/CLAUDE.md` §8. The ratings stay in `claude/.claude/question-feedback/`.
-- The binary `~/.local/bin/ernie` is deleted on the work computer. `./install.sh` in `~/things/myc/ernie/main` builds it again.
+- The binary `~/.local/bin/ernie`, `~/.local/state/ernie/` and `~/.config/ernie/` are deleted on the work computer. `./install.sh` in `~/things/myc/ernie/main` builds the binary again.
+- On the work computer, each `.ernie/mem/<branch>/` folder was moved to a `.mem/` folder in the mem skill layout, and each `.ernie/` folder was deleted.
 
-**Trade-off:** a repo where ernie was on keeps its memory in `.ernie/mem/<branch>/items.jsonl`, and the mem skill does not read that folder.
+**Trade-off:** on a machine where the steps are not done yet, a repo where ernie was on keeps its memory in `.ernie/mem/<branch>/`, and the mem skill does not read that folder. The steps are in `.mem/artifacts/plan_ernie_shutdown_other_machines.md`.
 
 ## 2026-11-30: Claude settings — deny reads of the MySQL login file
 
