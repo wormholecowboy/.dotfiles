@@ -8,8 +8,10 @@
 - `claude/.claude/settings.json`: removed the ernie hook entry from `SessionStart`, and the 6 events that held only the ernie hook (`PostToolUse`, `PostToolUseFailure`, `UserPromptSubmit`, `Stop`, `Notification`, `SessionEnd`). Removed the ernie permission rules (1 allow, 4 deny, 1 ask).
 - `claude/.claude/skills/ernie/`: deleted (`SKILL.md`, `rules.json`).
 - `claude/.claude/CLAUDE.md` §4 and §7: `*um`, `*mr` and `*op` go to the mem skill only. Memory lives in `.mem/` again.
+- `claude/.claude/skills/qfb/`: deleted (`SKILL.md`, `old_questions.py`), with its `/qfb` reminder in `claude/.claude/CLAUDE.md` §8. The ratings stay in `claude/.claude/question-feedback/`.
+- The binary `~/.local/bin/ernie` is deleted on the work computer. `./install.sh` in `~/things/myc/ernie/main` builds it again.
 
-**Trade-off:** a repo where ernie was on keeps its memory in `.ernie/mem/<branch>/items.jsonl`, and the mem skill does not read that folder. The `qfb` skill keeps its `old` mode for old ernie questions.
+**Trade-off:** a repo where ernie was on keeps its memory in `.ernie/mem/<branch>/items.jsonl`, and the mem skill does not read that folder.
 
 ## 2026-11-30: Claude settings — deny reads of the MySQL login file
 
