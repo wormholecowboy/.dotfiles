@@ -1,7 +1,8 @@
 ---
-updated: 2026-11-23
+updated: 2026-12-07
 ---
 ## next
+- [ernie] Finish the ernie shutdown on the Mac mini, the laptop and the cloud machine → .mem/artifacts/plan_ernie_shutdown_other_machines.md
 - [settings] On the work machine, move the work info from claude/.claude/settings.json to ~/.claude/settings.local.json (the repo is PUBLIC): the `autoMode` block, the LeadVenture marketplace URL and the VPS IP `45.76.0.220`. Then rewrite the git history (`git filter-repo`) and force-push by hand.
 - [claude] Claude Code fixes backlog (#2,#4–#10 + runners-up) → .mem/artifacts/plan_claude-code-improvements.md
 - [mem] .mem writes lossy: add a Stop-hook auto-commit and make dailies append-only (plan #2; git-track and main-thread writes are done)
