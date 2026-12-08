@@ -1,5 +1,28 @@
 # Decisions
 
+## 2026-12-07: ernie — removed from the Claude config
+
+**Problem:** ernie did not work for me, so I shut it down. Its hooks ran in every Claude session, and its rules routed memory to `.ernie/mem/`.
+
+**Changes made:**
+- `claude/.claude/settings.json`: removed the ernie hook entry from `SessionStart`, and the 6 events that held only the ernie hook (`PostToolUse`, `PostToolUseFailure`, `UserPromptSubmit`, `Stop`, `Notification`, `SessionEnd`). Removed the ernie permission rules (1 allow, 4 deny, 1 ask).
+- `claude/.claude/skills/ernie/`: deleted (`SKILL.md`, `rules.json`).
+- `claude/.claude/CLAUDE.md` §4 and §7: `*um`, `*mr` and `*op` go to the mem skill only. Memory lives in `.mem/` again.
+- `claude/.claude/skills/qfb/`: deleted (`SKILL.md`, `old_questions.py`), with its `/qfb` reminder in `claude/.claude/CLAUDE.md` §8. The ratings stay in `claude/.claude/question-feedback/`.
+- The binary `~/.local/bin/ernie`, `~/.local/state/ernie/` and `~/.config/ernie/` are deleted on the work computer. `./install.sh` in `~/things/myc/ernie/main` builds the binary again.
+- On the work computer, each `.ernie/mem/<branch>/` folder was moved to a `.mem/` folder in the mem skill layout, and each `.ernie/` folder was deleted.
+
+**Trade-off:** on a machine where the steps are not done yet, a repo where ernie was on keeps its memory in `.ernie/mem/<branch>/`, and the mem skill does not read that folder. The steps are in `.mem/artifacts/plan_ernie_shutdown_other_machines.md`.
+
+## 2026-11-30: Claude settings — deny reads of the MySQL login file
+
+**Problem:** `~/.mylogin.cnf` holds the MySQL passwords. The file is only obfuscated, so `my_print_defaults -s` or a short script can decode it. Only a CLAUDE.md rule stopped Claude from reading it, and `Bash(cat:*)` was allowed.
+
+**Changes made:**
+- `claude/.claude/settings.json` `permissions.deny`: `Read(~/.mylogin.cnf)`, `Bash(*mylogin*)`, `Bash(my_print_defaults*)`. Deny rules win over allow rules. The `mysql` client still reads the file itself, because its command line does not name the file.
+
+**Trade-off:** a Bash pattern matches only the command text. A command that builds the path in a different way (a variable, `$HOME/.my*`) can still get past it. The CLAUDE.md rule stays as the second guard.
+
 ## 2026-11-30: global CLAUDE.md — required multi-pass code review
 
 **Problem:** Generated code got one review or none. The native `/code-review` skill runs its reviewers in parallel, so no reviewer sees the findings of another.

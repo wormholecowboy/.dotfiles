@@ -34,9 +34,9 @@ Infer meaning from shorthand. Ask if unsure.
 `mem`=memory
 `convo`=conversation
 `*sa`=give a short answer
-`*um`=update memory (ernie skill where ernie is on, else mem skill)
-`*mr <topic>`=read memory by topic (ernie skill where ernie is on, else mem skill)
-`*op`=update/create repo operating instructions in long.md (ernie skill where ernie is on, else mem skill)
+`*um`=update memory (mem skill). Collect and save all learnings and open questions/issues from current session. Often, user will want to clear context and reload mem after `*um`, so make last message 'OK to clear this conversation. This conversations items have been saved.'
+`*mr <topic>`=read memory by topic (mem skill)
+`*op`=update/create repo operating instructions in long.md (mem skill)
 `*bu`=give me an answer in bullet points only
 `*sub <task>`=delegate the task to the best-fit subagent (see Subagents section). Give the subagent the full context it needs, and tell it to return everything the main thread must keep.
 `*one`=give me questions or problems one at a time
@@ -95,11 +95,7 @@ $M --defaults-group-suffix=_stagePublic -e "SELECT 1;"   # deprecated: stage, ad
 
 ## 7. Memory
 
-**Where ernie is on** (an `ernie ·` session header, or `ernie where` prints `state on`): memory lives at `.ernie/mem/<branch>/`, ernie writes it, and the SessionStart dump replaces `/mem`. See the `ernie` skill for the triggers.
-
-**Elsewhere:** persistent context lives in `.mem/` at git root; in a non-git folder they live in `./.mem/`, except in a memory-only folder made by `mkmem <dir>`, where the files sit directly in the folder (keyed on `./long.md`). See `mem` skill for spec and triggers (`*um`, `*mr`, `/mem`).
-
-**Old `.mem/` folders** move by hand when I next work there: I run `ernie init`, then `ernie mem import` and its `queue.md` table.
+Persistent context lives in `.mem/` at git root; in a non-git folder they live in `./.mem/`, except in a memory-only folder made by `mkmem <dir>`, where the files sit directly in the folder (keyed on `./long.md`). See `mem` skill for spec and triggers (`*um`, `*mr`, `/mem`).
 
 ## 8. Communication Style
 
@@ -139,7 +135,6 @@ Write all prose in ASD-STE100 Simplified Technical English: replies, explanation
   1. Take them in that order
   2. Go straight to P2 (planning flow)
   ```
-- **Question feedback (temporary):** when a task ends and this session asked me 3 or more questions, add one last line: `Rate this session's questions? /qfb`. Offer it once per session.
 
 ## 9. Important File Paths
 - **Write home paths as `~/`**, never `/Users/<name>/`, in anything that persists (memory, docs, configs, scripts, commit messages). My username differs between machines (e.g. `briangildea` vs `brian.gildea`). Use the absolute form only where `~` won't expand (tool calls that require absolute paths, quoted strings in configs that don't expand it); use `$HOME` in scripts.
@@ -154,7 +149,7 @@ A SessionStart hook prints `Machine hostname: <name>`. Find the name in this tab
 | Hostname | Machine |
 |---|---|
 | `bmm.local` | Mac mini |
-| `lvus-…` (TODO: confirm) | Work computer |
+| `LVJJUS-…` | Work computer |
 | `m2-laptop` | Laptop |
 | `vultr` | Cloud machine |
 
@@ -170,7 +165,7 @@ Delegate to a subagent when the work would flood my context with material I don'
 
 ## 11. Code Review
 
-Review all code you generate before you report the task done. `*cr` starts this process on demand.
+Review all code you generate before you report the task done. `*cr` starts this process on demand. Always output how many cr passes you plan on doing, so I can adjust in real time. ALWAYS ask me before running code reviews (include num of cr), unless instructed otherwise. 
 
 **Pass count:** run 2–5 review passes. Pick the count from the complexity and the security risk:
 - 2: a small, low-risk change (one function, a config tweak).

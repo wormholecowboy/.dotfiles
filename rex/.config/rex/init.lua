@@ -12,6 +12,37 @@ local function focused_process(ctx)
   return process.foreground or {}
 end
 
+-- Like tmux `switch-client -l`. The server's focus history holds the pane you last
+-- focused in another session, and the call moves focus back to that pane. That move
+-- is a focus change too, so repeated presses go back and forth between two sessions.
+-- The history is per principal, so every app window and client shares it.
+rex.action{
+  name = "session_last",
+  title = "Go to Last Session",
+  run = function(ctx)
+    -- Reason: the call moves focus on the server, so run it only when an app will
+    -- show the result. A `rex do` call has origin "api".
+    if not ctx.session_id or ctx.origin == "api" then
+      return
+    end
+    local ok, history_step = pcall(rex.call, "focus_history.reverse", {
+      not_session_id = ctx.session_id,
+    })
+    if not ok or type(history_step) ~= "table" then
+      rex.log("warn", "session_last: focus_history.reverse failed: " .. tostring(history_step))
+      return
+    end
+    if not history_step.reversed then
+      rex.log("info", "session_last: no other session in the focus history")
+      return
+    end
+    rex.client.queue("session.select", {
+      session_id = history_step.session_id,
+      window_id = history_step.window_id,
+    })
+  end,
+}
+
 -- The popup closes by itself when lazygit exits.
 rex.action{
   name = "lazygit_popup",
@@ -19,7 +50,7 @@ rex.action{
   run = function(ctx, args)
     rex.call("session.new_layer", {
       session_id = ctx.session_id,
-      bounds = { 0.05, 0.05, 0.9, 0.9 },
+      bounds = { 0, 0, 1, 1 },
       layout = {
         block = {
           flavor = "com.superlogical.terminal.shell",
@@ -61,6 +92,7 @@ rex.bind("ctrl+a>ctrl+a", "pane.send_key", { key = "ctrl+a" })
 -- Sessions
 rex.bind("ctrl+a>s", "session.switch")
 rex.bind("ctrl+a>shift+d", "session.switch")
+rex.bind("ctrl+a>shift+l", "session_last")
 rex.bind("ctrl+a>shift+4", "session.rename")
 
 -- Tabs
