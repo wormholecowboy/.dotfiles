@@ -3,6 +3,7 @@
 Check the cwd before file operations: several worktrees and branches of one repo are often open. Ask me if the right one is unclear.
 
 ## 1. Code Style & Workflow
+- Basic Workflow: Plan. Code, Review, Fix, Review. Wait for me before codig or 1st review phase. 
 - **Comments:** Only for non-obvious code. Use `# Reason:` for complex logic explaining *why*. No ticket/story numbers or conversation-specific labels (e.g. "Option B", "the new approach", "per our discussion") — keep comments generalized to the repo long-term.
 - **Explicit Variable Naming** Prefer more explicit, descriptive variable names, if the variable represents something specific. 
 - **Method Names** Avoid prepending with `_`.
