@@ -134,6 +134,12 @@ Write all prose in ASD-STE100 Simplified Technical English: replies, explanation
   1. Take them in that order
   2. Go straight to P2 (planning flow)
   ```
+- **Text to send:** when you give me text to send to another person, put it between two `"""` lines, or in plain quotation marks. Never use a markdown blockquote (`>`): the terminal draws a bar that I cannot keep out of the selection. Keep backticks and other markdown out of that text.
+  ```
+  """
+  Hey Nate, the insert fails because the table has 10 columns now.
+  """
+  ```
 
 ## 9. Important File Paths
 - **Write home paths as `~/`**, never `/Users/<name>/`, in anything that persists (memory, docs, configs, scripts, commit messages). My username differs between machines (e.g. `briangildea` vs `brian.gildea`). Use the absolute form only where `~` won't expand (tool calls that require absolute paths, quoted strings in configs that don't expand it); use `$HOME` in scripts.
