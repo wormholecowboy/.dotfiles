@@ -9,7 +9,9 @@
 - `zsh/scripts/git-bare.sh` and `zsh/scripts/export-aws-creds.sh` (new copies): commands that the aliases `gcb` and `awsl` run.
 - `claude/.claude/CLAUDE.md` §9 and two `.mem/` notes now name `~/.dotfiles/zsh/scripts/` as the scripts folder.
 
-**Trade-off:** the originals stay in `~/things/scripts`, so two copies exist until that repo is retired. The alias `awh` still points to `~/things/scripts/aws-wormhole/`, and that script does not work, because it sources its parts from `~/scripts/aws-wormhole/`. The cht.sh, Reaper and source-highlight files were not moved; nothing in the dotfiles uses them.
+- `zsh/.config/zsh/aliases.sh`: removed the alias `awh`. Its script, `~/things/scripts/aws-wormhole/aws-main.sh`, did not work and is deleted.
+
+**Trade-off:** on each other machine, pull the dotfiles before the scripts repo. If the deletion of the originals arrives first, each new shell prints an error for `dirchanger.sh`. The cht.sh, Reaper and source-highlight files were not moved; nothing in the dotfiles uses them. The Reaper files stay in `~/things/scripts`, because a personal machine still uses them.
 
 ## 2026-12-08: Snyk rule moved to a hook; code review passes share one subagent
 
@@ -216,3 +218,24 @@ clone), and a `Lazy clean` while the spec is removed would delete it.
 **Result:** 0.24s → 0.18s (compinit 75ms → 7ms). Total project: 1.29s → 0.18s, ~7x faster than baseline.
 
 **Caveat:** If you add a new completion script to `$fpath`, it may not be picked up until either (a) 24h passes, or (b) you `rm ~/.zcompdump` to force a rebuild.
+
+## 2026-12-08: `html` skill — one notebook site per repo
+
+**Problem:** An explanation of a project stays in the chat, and the chat does not last. `.mem/` holds short notes for Claude, which are hard for a person to read.
+
+**Changes made:**
+1. Added the `html` skill (`claude/.claude/skills/html/`). `/html [extra context]` adds or updates one topic in `[mem]/site/` and builds the page.
+2. Claude writes one markdown file per topic. `scripts/build_site.py` (run with `uv run`) writes `index.html`: tabs, menu, spacing, date and commit stamp.
+3. Each topic header records a commit and its source files. The script uses `git log <commit>..HEAD -- <files>` to label a topic "possibly stale".
+4. Diagrams use Mermaid from a global npm install (`npm install -g mermaid@12.3.0`). The script copies `mermaid.min.js` next to the page, so the page makes no network request.
+5. Removed the `*mr` command from the `mem` skill and from `CLAUDE.md`. The command was not in use, and its search would also read the site topics.
+
+**Options not selected:**
+- A mirror of all `.mem/` files. The site is for understanding, not a full record.
+- Raw HTML written by Claude. Each update costs more tokens, and the look changes between updates.
+- A published Artifact page. Work repo content stays on the machine.
+- A CDN for Mermaid.
+
+**Maintenance notes:**
+- `nvm` keeps global packages per Node version. After a Node upgrade, install Mermaid again. Sites that are already built keep their own copy.
+- `index.html` and `mermaid.min.js` (5.5 MB) are build outputs. Each repo decides if git tracks them.
