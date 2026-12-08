@@ -139,7 +139,7 @@ Write all prose in ASD-STE100 Simplified Technical English: replies, explanation
 - **Write home paths as `~/`**, never `/Users/<name>/`, in anything that persists (memory, docs, configs, scripts, commit messages). My username differs between machines (e.g. `briangildea` vs `brian.gildea`). Use the absolute form only where `~` won't expand (tool calls that require absolute paths, quoted strings in configs that don't expand it); use `$HOME` in scripts.
 - `~/.dotfiles/` All my config files, many are git controlled. (neovim, tmux, zsh, zsh aliases, etc.)
 - `~/things/myc/` All my code repos, including forks
-- `~/things/scripts/` Various scripts, often tied to zsh or tmux commands
+- `~/.dotfiles/zsh/scripts/` Various scripts, often tied to zsh or tmux commands (`~/scripts` links here)
 
 ## Machines
 

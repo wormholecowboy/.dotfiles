@@ -1,5 +1,16 @@
 # Decisions
 
+## 2026-12-08: zsh — three scripts moved in from `~/things/scripts`
+
+**Problem:** `.zshrc` and two aliases loaded files from `~/things/scripts`, which is a different repo. A machine with the dotfiles and without that repo got an error at each shell start.
+
+**Changes made:**
+- `zsh/.config/zsh/dirchanger.sh` (new copy): the aliases `1`–`9` and the function `d`. `.zshrc` sources it from `~/.config/zsh/`, because the shell loads it at each start, the same as `aliases.sh`.
+- `zsh/scripts/git-bare.sh` and `zsh/scripts/export-aws-creds.sh` (new copies): commands that the aliases `gcb` and `awsl` run.
+- `claude/.claude/CLAUDE.md` §9 and two `.mem/` notes now name `~/.dotfiles/zsh/scripts/` as the scripts folder.
+
+**Trade-off:** the originals stay in `~/things/scripts`, so two copies exist until that repo is retired. The alias `awh` still points to `~/things/scripts/aws-wormhole/`, and that script does not work, because it sources its parts from `~/scripts/aws-wormhole/`. The cht.sh, Reaper and source-highlight files were not moved; nothing in the dotfiles uses them.
+
 ## 2026-12-08: Snyk rule moved to a hook; code review passes share one subagent
 
 **Problem:** the Snyk rule sat at the end of the global `CLAUDE.md`, so it loaded on every machine. Only the work computer has the Snyk MCP server. The code review process started a fresh subagent for each initial pass, and each subagent had to read the change from zero.

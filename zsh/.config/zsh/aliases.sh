@@ -18,7 +18,7 @@ alias aidg='aider --model vertex_ai-language-models/gemini-2.5-flash-preview-05-
 alias ga="git add -A"
 alias gb="git branch -a"
 alias gc="git commit"
-alias gcb="~/things/scripts/git-bare.sh"
+alias gcb="~/.dotfiles/zsh/scripts/git-bare.sh"
 alias gco="git checkout"
 alias gd="git diff"
 alias gf="git fetch"
@@ -64,7 +64,7 @@ alias -g ......='../../../../..'
 alias specs="inxi -Fxxxc0z"
 alias grep="grep --color=auto"
 
-alias awsl="source ~/things/scripts/export-aws-creds.sh"
+alias awsl="source ~/.dotfiles/zsh/scripts/export-aws-creds.sh"
 alias awh="source ~/things/scripts/aws-wormhole/aws-main.sh"
 alias eclog="~/.dotfiles/zsh/scripts/login-ec2.sh"
 alias rds="~/.dotfiles/zsh/scripts/rds-tunnel.sh"

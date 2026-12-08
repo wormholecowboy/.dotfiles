@@ -55,7 +55,7 @@ setopt pushdminus
 
 # SOURCE THESE
 . ~/.config/zsh/fzf-tab/fzf-tab.plugin.zsh  # make sure to source this first
-. ~/things/scripts/dirchanger.sh
+. ~/.config/zsh/dirchanger.sh
 . ~/.config/lf/lfcd.sh
 . ~/.config/zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
 # Cached init scripts (regenerate after upgrades: zoxide init zsh > ~/.config/zsh/zoxide.zsh)
