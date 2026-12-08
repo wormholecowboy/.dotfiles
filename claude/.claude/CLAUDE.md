@@ -23,7 +23,7 @@ Check the cwd before file operations: several worktrees and branches of one repo
 - **Anti-pattern (plan-driven mock factory):** writing a large mock factory upfront from the test plan, then writing tests against it. Most surface goes unused.
 - **Production-code testability gaps emerge during the build, not planning** (e.g., `exports.handler = serverless(app)` blocking supertest until `exports.app` is added alongside). Don't plan around them — let real test failures surface them.
 
-## 4. Shorthand & Modifiers
+## 4. Shorthand & Modifiers & Commands
 Infer meaning from shorthand. Ask if unsure.
 
 `w`=with
@@ -35,7 +35,6 @@ Infer meaning from shorthand. Ask if unsure.
 `convo`=conversation
 `*sa`=give a short answer
 `*um`=update memory (mem skill). Collect and save all learnings and open questions/issues from current session. Often, user will want to clear context and reload mem after `*um`, so make last message 'OK to clear this conversation. This conversations items have been saved.'
-`*mr <topic>`=read memory by topic (mem skill)
 `*op`=update/create repo operating instructions in long.md (mem skill)
 `*bu`=give me an answer in bullet points only
 `*sub <task>`=delegate the task to the best-fit subagent. Give the subagent the full context it needs, and tell it to return everything the main thread must keep.
@@ -94,7 +93,7 @@ $M --defaults-group-suffix=_stagePublic -e "SELECT 1;"   # deprecated: stage, ad
 
 ## 7. Memory
 
-Persistent context lives in `.mem/` at git root; in a non-git folder they live in `./.mem/`, except in a memory-only folder made by `mkmem <dir>`, where the files sit directly in the folder (keyed on `./long.md`). See `mem` skill for spec and triggers (`*um`, `*mr`, `/mem`).
+Persistent context lives in `.mem/` at git root; in a non-git folder they live in `./.mem/`, except in a memory-only folder made by `mkmem <dir>`, where the files sit directly in the folder (keyed on `./long.md`). See `mem` skill for spec and triggers (`*um`, `*op`, `/mem`).
 
 ## 8. Communication Style
 

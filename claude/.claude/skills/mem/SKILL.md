@@ -1,7 +1,7 @@
 ---
 name: mem
 description: >
-  Persistent memory at `.mem/` (git root), or directly in a non-git folder holding `long.md`. Triggers: `*um` (update), `*mr <topic>` (read by topic), `*op` (update repo operating instructions), `*ar` (create artifact), `/mem` (resume; init from convo if missing), or "update/read memory".
+  Persistent memory at `.mem/` (git root), or directly in a non-git folder holding `long.md`. Triggers: `*um` (update), `*op` (update repo operating instructions), `*ar` (create artifact), `/mem` (resume; init from convo if missing), or "update/read memory".
 ---
 
 # Memory System
@@ -88,7 +88,7 @@ Skip empty sections.
 
 `## ops` = standing operating instructions for this repo/worktree/folder — carry them
 out every session here, unprompted. Numbered when order matters, bullets when
-not. Whenever `long.md` is loaded (`/mem`, `*mr`, or any read), apply ops
+not. Whenever `long.md` is loaded (`/mem` or any read), apply ops
 immediately as active instructions, not background context.
 
 ## `queue.md` format
@@ -172,16 +172,6 @@ Decide what to remember (fact + why + `[topic]` tags + focus + resolutions), the
 9. Locked deliverables → full artifact file + pointer (see Artifacts).
 10. Confirm to user: files written, queue delta (added/resolved), promotions to
     `long.md`, artifacts created (if any).
-
-### `*mr <topic>` — read memory by topic
-
-Steps:
-
-1. Read `[mem]/tags.md` — resolve topic to the right tag(s).
-2. Read `[mem]/long.md` if present.
-3. `grep -rn --include='*.md' "\[<tag>\]" [mem]/` — load matching chunks only (covers
-   queue.md, dailies, artifact pointers).
-4. Present matched entries grouped by source file. Cheaper than full read.
 
 ### `*op` — update/create operating instructions
 
