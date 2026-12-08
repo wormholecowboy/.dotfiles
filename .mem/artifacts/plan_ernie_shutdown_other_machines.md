@@ -6,12 +6,16 @@ ernie was shut down on 2026-12-07. The work computer is done. Do these steps one
 |---|---|---|
 | Work computer | `LVJJUS-…` | 2026-12-07 |
 | Mac mini | `bmm.local` | |
-| Laptop | `m2-laptop` | |
+| Laptop | `m2-laptop` | 2026-12-07 |
 | Cloud machine | `vultr` | |
 
 ## Steps
 
-1. Pull dotfiles: `git -C ~/.dotfiles pull`. The pull removes `skills/ernie/`, `skills/qfb/` and the ernie routing in `CLAUDE.md`.
+1. Back up the settings, then pull dotfiles:
+   - `cp ~/.dotfiles/claude/.claude/settings.json ~/settings.json.bak`. Commit e4d33b4 removed `settings.json` from git, so the pull deletes the local copy.
+   - `git -C ~/.dotfiles pull`. The pull removes `skills/ernie/`, `skills/qfb/`, the ernie routing in `CLAUDE.md` and `settings.json`.
+   - `mv ~/settings.json.bak ~/.dotfiles/claude/.claude/settings.json`. Git ignores the path now.
+   - Already pulled? Restore the file with `git -C ~/.dotfiles show e4d33b4^:claude/.claude/settings.json`, or from the last local commit that holds it (the laptop used 5dc84b9).
 2. List the worktrees where ernie is on, before you delete its state:
    - `ls ~/.local/state/ernie/*/`. A `<branch>.jsonl` with no `<branch>.off` next to it is on. `<repo>/.root` holds the repo path.
    - `find ~/things -maxdepth 6 -name .ernie -not -path '*/node_modules/*'`
