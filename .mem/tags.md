@@ -9,3 +9,4 @@
 - [settings] Claude settings.json content/permissions
 - [herdr] herdr terminal workspace manager trial vs tmux
 - [review] code review tooling (native /code-review, /cr skill)
+- [html] html skill: one notebook site per repo (`.mem/site/`, build_site.py)
