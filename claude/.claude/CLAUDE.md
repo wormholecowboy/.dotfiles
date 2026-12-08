@@ -41,6 +41,9 @@ Infer meaning from shorthand. Ask if unsure.
 `*one`=give me questions or problems one at a time
 `*cap`=commit and push
 `*cr`=run the code review process on the current changes (see §10)
+`*idu`=i don't understand. explain it more simply. 
+`*pin`=pin this item to come back to later, re-outout same info later
+`*pins`=show pins
 
 ## 5. Server/Process Startup
 
