@@ -1,5 +1,18 @@
 # Decisions
 
+## 2026-12-08: Snyk rule moved to a hook; code review passes share one subagent
+
+**Problem:** the Snyk rule sat at the end of the global `CLAUDE.md`, so it loaded on every machine. Only the work computer has the Snyk MCP server. The code review process started a fresh subagent for each initial pass, and each subagent had to read the change from zero.
+
+**Changes made:**
+- `claude/.claude/hooks/snyk-scan-reminder.sh` (new): a `PostToolUse` hook for `Edit` and `Write`. It adds the Snyk scan rule to the context one time per session, after the first edit of a file in a Snyk Code language. It does nothing when `~/.claude.json` has no Snyk MCP server or when `jq` is missing.
+- `claude/.claude/settings.json`: new `PostToolUse` entry. The command uses the `~/.dotfiles` path, so no machine needs a new symlink in `~/.claude/hooks/`.
+- `claude/.claude/CLAUDE.md`: removed the Snyk block.
+- `claude/.claude/CLAUDE.md` Code Review section: one subagent runs all the initial passes and the security pass, one after another. The fix review still starts a new subagent.
+- `claude/.claude/CLAUDE.md`: deleted the Subagents section (§10), because the Agent tool instructions already cover most of it. Code Review is now §10. The `*sub` and `*cr` lines in §4 match.
+
+**Trade-off:** the hook only reminds; it does not block a turn that has no scan. A context compaction can remove the reminder, and the hook does not send it again in that session. One reviewer for all initial passes has less independence between passes than fresh reviewers.
+
 ## 2026-12-07: ernie — removed from the Claude config
 
 **Problem:** ernie did not work for me, so I shut it down. Its hooks ran in every Claude session, and its rules routed memory to `.ernie/mem/`.

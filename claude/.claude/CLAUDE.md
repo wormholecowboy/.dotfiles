@@ -3,7 +3,7 @@
 Check the cwd before file operations: several worktrees and branches of one repo are often open. Ask me if the right one is unclear.
 
 ## 1. Code Style & Workflow
-- Basic Workflow: Plan. Code, Review, Fix, Review. Wait for me before codig or 1st review phase. 
+- Basic Workflow: Plan. Code, Review, Fix, Review. Wait for me before coding or 1st review phase. 
 - **Comments:** Only for non-obvious code. Use `# Reason:` for complex logic explaining *why*. No ticket/story numbers or conversation-specific labels (e.g. "Option B", "the new approach", "per our discussion") — keep comments generalized to the repo long-term.
 - **Explicit Variable Naming** Prefer more explicit, descriptive variable names, if the variable represents something specific. 
 - **Method Names** Avoid prepending with `_`.
@@ -38,10 +38,10 @@ Infer meaning from shorthand. Ask if unsure.
 `*mr <topic>`=read memory by topic (mem skill)
 `*op`=update/create repo operating instructions in long.md (mem skill)
 `*bu`=give me an answer in bullet points only
-`*sub <task>`=delegate the task to the best-fit subagent (see Subagents section). Give the subagent the full context it needs, and tell it to return everything the main thread must keep.
+`*sub <task>`=delegate the task to the best-fit subagent. Give the subagent the full context it needs, and tell it to return everything the main thread must keep.
 `*one`=give me questions or problems one at a time
 `*cap`=commit and push
-`*cr`=run the code review process on the current changes (see §11)
+`*cr`=run the code review process on the current changes (see §10)
 
 ## 5. Server/Process Startup
 
@@ -84,7 +84,6 @@ $M --defaults-group-suffix=_stagePublic -e "SELECT 1;"   # deprecated: stage, ad
 
 - Host/user/db live in `~/.my.cnf`; passwords live in `~/.mylogin.cnf` (via `mysql_config_editor`, login-path = the full group name, e.g. `client_reporting-data-pond-prod`). Never print, decode, or copy the passwords.
 - `reporting-data-pond-nonprod` and `stagePublic` use admin users — read-only queries unless I explicitly ask for writes.
-- `_stageGeneral` / `_general` are not set up yet (placeholder creds, need an SSH tunnel).
 
 ### Other Tools
 
@@ -153,17 +152,7 @@ A SessionStart hook prints `Machine hostname: <name>`. Find the name in this tab
 | `m2-laptop` | Laptop |
 | `vultr` | Cloud machine |
 
-## 10. Subagents
-
-Delegate to a subagent when the work would flood my context with material I don't need to keep — broad searches, multi-file reads, research, reviews, debugging. I keep the conclusion, not the file dumps.
-
-**Parallelize:** independent tasks go out in ONE message (multiple tool calls) so they run concurrently. Don't serialize what doesn't depend.
-
-**Pick the right agent:** `Explore` for read-only search, `Plan` for strategy, `debugger`/`security-reviewer` for their domains. For a code review, follow §11. Only fall back to `general-purpose` when nothing fits.
-
-**Return contract:** Tell the subagent exactly what to return, in what format, with `file:line` citations — its final message is the only thing that reaches my context, so vague prompts mean a re-run.
-
-## 11. Code Review
+## 10. Code Review
 
 Review all code you generate before you report the task done. `*cr` starts this process on demand. Always output how many cr passes you plan on doing, so I can adjust in real time. ALWAYS ask me before running code reviews (include num of cr), unless instructed otherwise. 
 
@@ -172,13 +161,13 @@ Review all code you generate before you report the task done. `*cr` starts this 
 - 3: a normal feature or a change across several files.
 - 4–5: complex logic, shared code, data migrations, or code near a security boundary.
 
-**Security pass:** code that touches security (auth, secrets, permissions, input parsing, network calls, user data) gets one more pass. That pass runs the `security-review` skill and does not count toward the 2–5.
+**Security pass:** code that touches security (auth, secrets, permissions, input parsing, network calls, user data) gets one more pass. That pass runs the `security-review` skill and does not count toward the 2–5. It runs inside the same subagent, after the other initial passes.
 
-**Each pass:**
-1. Start a fresh subagent for each pass. Never reuse a reviewer.
-2. Run the passes one after another. This rule overrides **Parallelize** in §10.
-3. Give each pass all findings from the earlier passes. Tell it not to report them again.
-4. Tell the reviewer to rate each finding `critical`, `high`, `medium`, `low` or `nit`, with `file:line`.
+**Initial passes:** run all the initial passes inside one subagent.
+1. Start one fresh subagent. Give it the pass count.
+2. Tell it to run the passes one after another. Each pass reads the full change again.
+3. Tell it that each pass reports new issues only, not the findings of the earlier passes.
+4. Tell it to rate each finding `critical`, `high`, `medium`, `low` or `nit`, with `file:line` and the pass number.
 
 **Severity:**
 - `critical`: a security hole, data loss, or a crash in a main path.
@@ -191,23 +180,10 @@ Review all code you generate before you report the task done. `*cr` starts this 
 - Fix these without a question: obvious bugs, `low` and `nit` findings, and other low-risk problems.
 - Do not fix these alone; surface them to me: security concerns, judgment calls, and major architecture or code-design issues.
 
-**Fix review:** after the fixes, run at least one more fresh-subagent pass on the fix diff. Give it all earlier findings. If it finds new issues, apply the same fix rules and review again.
+**Fix review:** after the fixes, run at least one more pass on the fix diff. Start a new subagent for it; never reuse the subagent that ran the initial passes. Give it all earlier findings. If it finds new issues, apply the same fix rules and review again.
 
 **No pauses:** once the process starts, continue through all passes and fixes. Collect the surfaced items into one report at the end. The stop rule below is the only exception.
 
 **Stop rule:** if pass 3, 4 or 5 still finds a `critical` or `high` issue, stop. This shows a deeper problem with the architecture or the pattern. Do not fix forward. Tell me the pattern you see and propose a different approach.
 
 **Report:** at the end, list the passes you ran, the findings by severity, the fixes you made, and the items that need my decision.
-
-<!-- postman-cli:installation:start -->
-Postman CLI is installed on this device, and can be used for API Engineering work.
-<!-- postman-cli:installation:end -->
-
-<!--# BEGIN SNYK GLOBAL RULE -->
-# Project security best practices
-
-- Always run snyk_code_scan tool for new first party code that is generated in a Snyk-supported language.
-- If any security issues are found based on newly introduced or modified code or dependencies, attempt to fix the issues using the results context from Snyk.
-- Rescan the code after fixing the issues to ensure that the issues were fixed and that there are no newly introduced issues.
-- Repeat this process until no new issues are found.
-<!--# END SNYK GLOBAL RULE -->
