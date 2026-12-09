@@ -1,5 +1,15 @@
 # Decisions
 
+## 2026-12-09: claude — text to send opens as an editable browser page
+
+**Problem:** text for another person sat in the terminal between `"""` lines. A copy from the terminal loses the paragraphs and bullets, and the text cannot be edited before the copy.
+
+**Changes made:**
+- `claude/.claude/CLAUDE.md` §8 Output Style, "Text to send": Claude writes each message to an HTML page in the session scratchpad and opens it with `open`. Each message is a `contenteditable` div with a Copy button that copies rich text and plain text.
+- Removed the `"""` rule and the note about markdown blockquotes.
+
+**Trade-off:** the page needs a browser on the same machine, so `open` does nothing useful on a headless machine such as `vultr`. The scratchpad is per session, so old drafts do not stay. Edits on the page are lost on a reload.
+
 ## 2026-12-08: zsh — three scripts moved in from `~/things/scripts`
 
 **Problem:** `.zshrc` and two aliases loaded files from `~/things/scripts`, which is a different repo. A machine with the dotfiles and without that repo got an error at each shell start.

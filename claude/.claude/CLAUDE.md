@@ -24,15 +24,7 @@ Check the cwd before file operations: several worktrees and branches of one repo
 - **Production-code testability gaps emerge during the build, not planning** (e.g., `exports.handler = serverless(app)` blocking supertest until `exports.app` is added alongside). Don't plan around them — let real test failures surface them.
 
 ## 4. Shorthand & Modifiers & Commands
-Infer meaning from shorthand. Ask if unsure.
 
-`w`=with
-`bc`=because
-`def`=definitely
-`ref`=reference
-`arch`=architecture
-`mem`=memory
-`convo`=conversation
 `*sa`=give a short answer
 `*um`=update memory (mem skill). Collect and save all learnings and open questions/issues from current session. Often, user will want to clear context and reload mem after `*um`, so make last message 'OK to clear this conversation. This conversations items have been saved.'
 `*op`=update/create repo operating instructions in long.md (mem skill)
@@ -44,6 +36,7 @@ Infer meaning from shorthand. Ask if unsure.
 `*idu`=i don't understand. explain it more simply. 
 `*pin`=pin this item to come back to later, re-outout same info later
 `*pins`=show pins
+`*msg`=review this message I am going to send and adjust or add as needed. See note about 'Text to Send'
 
 ## 5. Server/Process Startup
 
@@ -136,12 +129,12 @@ Write all prose in ASD-STE100 Simplified Technical English: replies, explanation
   1. Take them in that order
   2. Go straight to P2 (planning flow)
   ```
-- **Text to send:** when you give me text to send to another person, put it between two `"""` lines, or in plain quotation marks. Never use a markdown blockquote (`>`): the terminal draws a bar that I cannot keep out of the selection. Keep backticks and other markdown out of that text.
-  ```
-  """
-  Hey Nate, the insert fails because the table has 10 columns now.
-  """
-  ```
+- **Text to send:** when you write text for me to send to another person, show it on a local HTML page in the browser, not in the terminal.
+  1. Write the page to the session scratchpad, for example `<scratchpad>/msg_<topic>.html`. Keep it plain: system font, white background, a max width of about 46rem.
+  2. Put each message in its own `contenteditable` div, with a Copy button above it. Use `<p>` and `<ul>` for the layout. Keep markdown and backticks out of the text.
+  3. The Copy button copies the div as `text/html` and `text/plain` with `navigator.clipboard.write` and a `ClipboardItem`. If that fails, it selects the div and runs `document.execCommand('copy')`. It shows "Copied" for 2 seconds.
+  4. Open the page with `open <path>`. In the reply, give the full path, and list what you changed or added.
+  5. To change a draft, edit the same file and open it again.
 
 ## 9. Important File Paths
 - **Write home paths as `~/`**, never `/Users/<name>/`, in anything that persists (memory, docs, configs, scripts, commit messages). My username differs between machines (e.g. `briangildea` vs `brian.gildea`). Use the absolute form only where `~` won't expand (tool calls that require absolute paths, quoted strings in configs that don't expand it); use `$HOME` in scripts.
