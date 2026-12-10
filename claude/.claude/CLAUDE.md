@@ -130,9 +130,9 @@ Write all prose in ASD-STE100 Simplified Technical English: replies, explanation
   2. Go straight to P2 (planning flow)
   ```
 - **Text to send:** when you write text for me to send to another person, show it on a local HTML page in the browser, not in the terminal.
-  1. Write the page to the session scratchpad, for example `<scratchpad>/msg_<topic>.html`. Keep it plain: system font, white background, a max width of about 46rem.
+  1. Write the page to the session scratchpad, for example `<scratchpad>/msg_<topic>.html`. Keep it plain: system font, a max width of about 46rem. Use dark mode only: a dark background (about `#1e1e1e`), light text (about `#e6e6e6`), and `color-scheme: dark`. Do not add a light theme or a `prefers-color-scheme` switch.
   2. Put each message in its own `contenteditable` div, with a Copy button above it. Use `<p>` and `<ul>` for the layout. Keep markdown and backticks out of the text.
-  3. The Copy button copies the div as `text/html` and `text/plain` with `navigator.clipboard.write` and a `ClipboardItem`. If that fails, it selects the div and runs `document.execCommand('copy')`. It shows "Copied" for 2 seconds.
+  3. The Copy button copies the div as `text/html` and `text/plain` with `navigator.clipboard.write` and a `ClipboardItem`. Use the div's `innerHTML` for `text/html`, so the dark colors do not go into the pasted message. If that fails, it selects the div and runs `document.execCommand('copy')`. It shows "Copied" for 2 seconds.
   4. Open the page with `open <path>`. In the reply, give the full path, and list what you changed or added.
   5. To change a draft, edit the same file and open it again.
 
